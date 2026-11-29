@@ -15,6 +15,8 @@ TASKS_CHANNEL=yourchannelid
 SOLUTION_CHANNEL=yourchannelid
 
 # 可選
+PROXY=https://yourproxy
+
 MUSIC_CHANNEL=yourchannelid
 LAVALINK_HOST=https://yourhost
 LAVALINK_PORT=443
@@ -26,7 +28,7 @@ LAVALINK_PASSWORD=yourpassword
 ## 安裝
 
 安裝相關套件
-```ini
+```bash
 pip install -r requirements.txt
 ```
 
@@ -35,6 +37,8 @@ pip install -r requirements.txt
 - 抓取校網的公告並發送貼文
 
 - 抓取K書中心公告並發送貼文
+
+- 透過Proxy隱藏自己的IP
 
 - 動態語音頻道創見與刪除
 

@@ -11,6 +11,7 @@ from fsshclient import AsyncClient, AnnouncementId
 from fsshclient.objects import News
 
 ANNOUNCE_CHANNEL_ID = os.getenv("ANNOUNCE_CHANNEL")
+PROXY = os.getenv("PROXY")
 DATA_FILE = Path("announce_data.json")
 DEFAULT_LAST_ID = 18080
 
@@ -53,7 +54,8 @@ class SchoolAnnounce(commands.Cog):
                 results, page = await self.client.get_news(
                     announcement_id,
                     pageinfo=True,
-                    max_rows=15
+                    max_rows=15,
+                    proxy=PROXY
                 )
                 if results:
                     all_news.extend(results)

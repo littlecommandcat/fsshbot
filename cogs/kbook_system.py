@@ -10,6 +10,7 @@ import discord
 from discord.ext import commands, tasks
 
 KBOOK_CHANNEL_ID = os.getenv("KBOOK_CHANNEL")
+PROXY = os.getenv("PROXY")
 DATA_FILE = Path("kbook_data.json")
 DEFAULT_LAST_ID = 0
 API_URL = "https://kbook.fssh.khc.edu.tw/api/announcements"
@@ -100,7 +101,18 @@ class KBookAnnounce(commands.Cog):
     async def fetch_announcements(self) -> list[KBookAnnouncement]:
         await self._init()
 
-        async with self.session.get(API_URL, headers=HEADERS) as resp:
+        if PROXY:
+            request_url = PROXY
+            params = {"url": API_URL}
+        else:
+            request_url = API_URL
+            params = None
+
+        async with self.session.get(
+            request_url,
+            params=params,
+            headers=HEADERS
+        ) as resp:
             if resp.status != 200:
                 print(f"[K書公告] API 回應異常: {resp.status}")
                 return []
@@ -111,8 +123,11 @@ class KBookAnnounce(commands.Cog):
             print(f"[K書公告] API 資料格式異常: {type(payload).__name__}")
             return []
 
-        return [KBookAnnouncement.from_payload(item) for item in payload]
-
+        return [
+            KBookAnnouncement.from_payload(item)
+            for item in payload
+        ]
+    
     @tasks.loop(minutes=10)
     async def grab_data(self):
         try:

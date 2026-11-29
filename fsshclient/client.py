@@ -146,10 +146,10 @@ class AsyncClient:
         return self._update_time
 
     @overload
-    async def get_news(self, uid: AnnouncementId, page: int=0, max_rows: int=30, keyword: str="", pageinfo: Literal[True]=True) -> tuple[list[News], PageInfo]: ...
+    async def get_news(self, uid: AnnouncementId, page: int=0, max_rows: int=30, keyword: str="", pageinfo: Literal[True]=True, proxy: str | None = None) -> tuple[list[News], PageInfo]: ...
 
     @overload
-    async def get_news(self, uid: AnnouncementId, page: int=0, max_rows: int=30, keyword: str="", pageinfo: Literal[False, None]=None) -> list[News]: ...
+    async def get_news(self, uid: AnnouncementId, page: int=0, max_rows: int=30, keyword: str="", pageinfo: Literal[False, None]=None, proxy: str | None = None) -> list[News]: ...
 
     async def _init(self, *, force: bool=False) -> None:
         if self._session and not self._session.closed and not force:
@@ -169,7 +169,14 @@ class AsyncClient:
 
         self._cleanup()
 
-    async def _get_news(self, uid: AnnouncementId, page: int=0, max_rows: int=30, keyword: str=""):
+    async def _get_news(
+        self,
+        uid: AnnouncementId,
+        page: int = 0,
+        max_rows: int = 30,
+        keyword: str = "",
+        proxy: str | None = None
+    ):
         data = {
             "field": "time",
             "order": "DESC",
@@ -180,22 +187,48 @@ class AsyncClient:
             "tf": "1",
             "auth_type": "user",
         }
-        # print(uid.value)
-        async with self.session.post(API_URL, data=data) as resp:
-            # text = await resp.text()
-            # print(text)
+
+        request_url = proxy or API_URL
+        params = {"url": API_URL} if proxy else None
+
+        async with self.session.post(
+            request_url,
+            params=params,
+            data=data
+        ) as resp:
+            resp.raise_for_status()
             return await resp.json(content_type=None)
 
-    async def _get_detail(self, news_id: int) -> tuple[str, int]:
-        url = f"https://www.fssh.khc.edu.tw/ischool/public/news_view/show.php?nid={news_id}"
+    async def _get_detail(
+        self,
+        news_id: int,
+        proxy: str | None = None
+    ) -> tuple[str, int]:
 
-        async with self.session.get(url) as resp:
-            # resp.raise_for_status()
+        url = (
+            "https://www.fssh.khc.edu.tw/"
+            f"ischool/public/news_view/show.php?nid={news_id}"
+        )
+
+        request_url = proxy or url
+        params = {"url": url} if proxy else None
+
+        async with self.session.get(
+            request_url,
+            params=params,
+            timeout=aiohttp.ClientTimeout(total=30)
+        ) as resp:
+            resp.raise_for_status()
             html = await resp.text()
 
         soup = BeautifulSoup(html, "html.parser")
+
         content_element = soup.select_one("#content")
-        content = content_element.get_text("\n", strip=True) if content_element else ""
+        content = (
+            content_element.get_text("\n", strip=True)
+            if content_element else ""
+        )
+
         attachment_count = 0
 
         match = re.search(
@@ -213,9 +246,9 @@ class AsyncClient:
 
         return content, attachment_count
 
-    async def get_news(self, uid: AnnouncementId, page: int=0, max_rows: int=30, keyword: str="", pageinfo: bool | None = None) -> list[News] | tuple[list[News], PageInfo]:
+    async def get_news(self, uid: AnnouncementId, page: int=0, max_rows: int=30, keyword: str="", pageinfo: bool | None = None, proxy: str | None = None) -> list[News] | tuple[list[News], PageInfo]:
         await self._init()
-        data = await self._get_news(uid, page, max_rows, keyword)
+        data = await self._get_news(uid, page, max_rows, keyword, proxy)
 
         # print("current:", info["pageNum"])
         # print("max:", info["maxRows"])
@@ -223,7 +256,7 @@ class AsyncClient:
 
         results = []
         for news in data[1:]:
-            content, filecount = await self._get_detail(news["newsId"])
+            content, filecount = await self._get_detail(news["newsId"], proxy)
             results.append(
                 News(
                     title=news["title"],
