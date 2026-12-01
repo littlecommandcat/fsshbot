@@ -1,0 +1,16 @@
+{
+    "貓貓電腦": {
+        "url": "http://127.0.0.1",
+        "author": "comand_cat",
+        "method": "GET",
+        "public_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "status": {
+            "on": {
+                "message": "貓貓的電腦已經上線了"
+            },
+            "off": {
+                "message": "貓貓的電腦掛了"
+            }
+        }
+    }
+}

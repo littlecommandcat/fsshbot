@@ -4,7 +4,7 @@
 
 ## 設置
 
-`.env.example`自行替換配製成`.env`
+`.env.example` 自行替換配置成 `.env`
 ```ini
 TOKEN=yourdiscordbottoken
 ANNOUNCE_CHANNEL=yourchannelid
@@ -13,6 +13,7 @@ DYNAMIC_CHANNEL=yourchannelid
 TYPHOON_CHANNEL=yourchannelid
 TASKS_CHANNEL=yourchannelid
 SOLUTION_CHANNEL=yourchannelid
+STATUS_CHANNEL=yourchannelid
 
 # 可選
 PROXY=https://yourproxy
@@ -23,6 +24,25 @@ LAVALINK_PORT=443
 LAVALINK_PASSWORD=yourpassword
 ```
 
+`status_data.json.example` 自行替換配置成 `status_data.json`
+```json
+{
+    "貓貓電腦": {
+        "url": "http://127.0.0.1",                                    // 請求確認
+        "author": "comand_cat",
+        "method": "GET",                                              // 請求方法
+        "public_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",  // 按鈕連結
+        "status": {
+            "on": {
+                "message": "貓貓的電腦已經上線了"                       // 上線訊息
+            },
+            "off": {
+                "message": "貓貓的電腦掛了"                             // 下線訊息
+            }
+        }
+    }
+}
+```
 `ANNOUNCE_CHANNEL` 及 `KBOOK_CHANNEL` 兩個頻道皆須為論壇頻道，`MUSIC_CHANNEL` 及 `DYNAMIC_CHANNEL` 則須為語音頻道(未提及則為一般訊息頻道)。
 
 ## 安裝
@@ -47,6 +67,8 @@ pip install -r requirements.txt
 - 解題頻道自動創建solution討論
 
 - 無限循環播放校歌(可使用Lavalink或Nodelink)
+
+- 自動確認其他系統的狀態(每15分鐘)
 
 ## 測試
 
