@@ -1,6 +1,7 @@
 aiohttp
 requests
-discord.py
+discord.py[voice]
+pynacl
 datetime
 python-dotenv
 beautifulsoup4

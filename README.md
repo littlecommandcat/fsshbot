@@ -14,14 +14,16 @@ TYPHOON_CHANNEL=yourchannelid
 TASKS_CHANNEL=yourchannelid
 SOLUTION_CHANNEL=yourchannelid
 STATUS_CHANNEL=yourchannelid
+AFK_CHANNEL=yourchannelid
 
 # 可選
 PROXY=https://yourproxy
 
-MUSIC_CHANNEL=yourchannelid
-LAVALINK_HOST=https://yourhost
-LAVALINK_PORT=443
-LAVALINK_PASSWORD=yourpassword
+# 已棄用Music player
+# MUSIC_CHANNEL=yourchannelid
+# LAVALINK_HOST=https://yourhost
+# LAVALINK_PORT=443
+# LAVALINK_PASSWORD=yourpassword
 ```
 
 `status_data.json.example` 自行替換配置成 `status_data.json`
@@ -43,7 +45,7 @@ LAVALINK_PASSWORD=yourpassword
     }
 }
 ```
-`ANNOUNCE_CHANNEL` 及 `KBOOK_CHANNEL` 兩個頻道皆須為論壇頻道，`MUSIC_CHANNEL` 及 `DYNAMIC_CHANNEL` 則須為語音頻道(未提及則為一般訊息頻道)。
+`ANNOUNCE_CHANNEL` 及 `KBOOK_CHANNEL` 兩個頻道皆須為論壇頻道，`AFK_CHANNEL` 及 `DYNAMIC_CHANNEL` 則須為語音頻道(未提及則為一般訊息頻道)。
 
 ## 安裝
 
@@ -66,9 +68,11 @@ pip install -r requirements.txt
 
 - 解題頻道自動創建solution討論
 
-- 無限循環播放校歌(可使用Lavalink或Nodelink)
+- ~~無限循環播放校歌(可使用Lavalink或Nodelink)~~ (已移除)
 
 - 自動確認其他系統的狀態(每15分鐘)
+
+- 陪人掛語音的功能
 
 ## 測試
 
