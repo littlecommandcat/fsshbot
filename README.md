@@ -34,6 +34,7 @@ PROXY=https://yourproxy
         "author": "comand_cat",
         "method": "GET",                                              // 請求方法
         "public_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",  // 按鈕連結
+        "allowed_status": [404, 405],                                 // 許可狀態(預設2xx, 3xx, 4xx等)
         "status": {
             "on": {
                 "message": "貓貓的電腦已經上線了"                       // 上線訊息

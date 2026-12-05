@@ -4,6 +4,7 @@
         "author": "comand_cat",
         "method": "GET",
         "public_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "allowed_status": [200, 201, 204, 404],
         "status": {
             "on": {
                 "message": "貓貓的電腦已經上線了"

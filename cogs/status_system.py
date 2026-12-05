@@ -74,7 +74,7 @@ class StatusSystem(commands.Cog):
 
         return None
 
-    async def check_health(self, url: str, *, method: str = "GET") -> bool:
+    async def check_health(self, url: str, *, method: str = "GET", allowed_status: list = []) -> bool:
         method = method.upper()
 
         if method not in {"GET", "POST", "PATCH", "DELETE"}:
@@ -89,11 +89,13 @@ class StatusSystem(commands.Cog):
                 url,
                 allow_redirects=True,
             ) as resp:
-                return resp.status in {
-                    200, 201, 202, 204,
-                    301, 302, 303, 307, 308,
-                    401, 403, 405,
-                }
+                return resp.status in (
+                    allowed_status or [
+                        200, 201, 202, 204,
+                        301, 302, 303, 307, 308,
+                        401, 403, 405,
+                    ]
+                )
 
         except Exception as error:
             print(f"[Status] 請求檢查失敗: {error}")
@@ -125,8 +127,9 @@ class StatusSystem(commands.Cog):
             service_off_message = off_data.get("message", "系統已離線")
 
             method = service.get("method", "GET")
+            allowed_status = service.get("allowed_status", [])
 
-            raw_status = await self.check_health(service_url, method=method)
+            raw_status = await self.check_health(service_url, method=method, allowed_status=allowed_status)
 
             current = self._cache.get(sname, {})
 
@@ -136,7 +139,7 @@ class StatusSystem(commands.Cog):
             #         "time": time.time(),
             #     }
             #     continue
-
+            print(f"[Status] {sname} -> {raw_status}")
             if raw_status == current.get("status", True):
                 continue
 
